@@ -1,0 +1,292 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Karla:wght@400;600&display=swap");
+
+:root {
+  --wall: #e3e1de;
+  --ink: #2d2a2a;
+  --shadow: rgba(46, 38, 31, 0.25);
+  --tape: #f4f0ea;
+  --tape-edge: rgba(121, 116, 109, 0.2);
+  --note-1: #ead9d2;
+  --note-2: #d8c8c0;
+  --note-3: #cdbab3;
+  --note-4: #eee7e1;
+  --note-5: #e0d2c6;
+  --note-6: #d4c1b1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #f1efec 0%, var(--wall) 55%, #dedad4 100%);
+  color: var(--ink);
+  font-family: "Karla", "Segoe UI", sans-serif;
+}
+
+.wall {
+  min-height: 100vh;
+  padding: 48px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.title {
+  font-family: "Allura", cursive;
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #4b4037;
+  margin: 0;
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 10px 12px;
+  box-shadow: 0 16px 30px rgba(61, 49, 41, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.composer input {
+  border: none;
+  background: transparent;
+  min-width: min(360px, 70vw);
+  font-size: 0.98rem;
+  padding: 4px 8px;
+  outline: none;
+  color: var(--ink);
+}
+
+.composer button {
+  border: none;
+  background: #b49f93;
+  color: #fffaf4;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composer button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(88, 71, 60, 0.25);
+}
+
+.board {
+  width: min(1280px, 94vw);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(280px, 1fr));
+  gap: clamp(36px, 6vw, 64px);
+  align-items: start;
+  justify-items: center;
+}
+
+.note {
+  position: relative;
+  padding: 58px 18px 20px;
+  width: 280px;
+  height: 320px;
+  border-radius: 4px;
+  box-shadow: 0 20px 24px -18px var(--shadow),
+    0 6px 10px rgba(71, 57, 44, 0.2);
+  background: var(--note-1);
+  transform: rotate(-1deg);
+  transform-origin: center center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: lift 0.35s ease;
+}
+
+.note:nth-child(2n) {
+  background: var(--note-2);
+  transform: rotate(1.2deg);
+}
+
+.note:nth-child(3n) {
+  background: var(--note-3);
+  transform: rotate(-0.6deg);
+}
+
+.note:nth-child(4n) {
+  background: var(--note-4);
+  transform: rotate(0.8deg);
+}
+
+.note:nth-child(5n) {
+  background: var(--note-5);
+  transform: rotate(-1.4deg);
+}
+
+.note:nth-child(6n) {
+  background: var(--note-6);
+  transform: rotate(1deg);
+}
+
+.note:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 0 26px 30px -20px var(--shadow),
+    0 10px 20px rgba(71, 57, 44, 0.24);
+}
+
+.note-tape {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46%;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(246, 243, 238, 0.75) 55%,
+    rgba(234, 229, 221, 0.7) 100%
+  );
+  border-radius: 2px;
+  box-shadow: 0 3px 4px rgba(79, 67, 58, 0.1);
+  opacity: 0.78;
+}
+
+
+.note-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+  padding-bottom: 28px;
+}
+
+.note-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.note-check {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(90, 72, 60, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.note-check::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #7a6a5e;
+  opacity: 0;
+  border-radius: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.note.completed .note-check::after {
+  opacity: 1;
+}
+
+.note.completed .note-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.note-text[contenteditable="true"] {
+  border: 1px dashed rgba(72, 60, 50, 0.4);
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.note-actions {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.note-actions button {
+  border: none;
+  background: rgba(90, 72, 60, 0.1);
+  color: #4a3d33;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.note-actions button:hover {
+  background: rgba(90, 72, 60, 0.2);
+  transform: translateY(-1px);
+}
+
+.note-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1200px) {
+  .board {
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .board {
+    grid-template-columns: minmax(280px, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .composer {
+    width: min(420px, 90vw);
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .composer button {
+    width: 100%;
+  }
+
+  .note {
+    width: min(90vw, 280px);
+    height: 320px;
+  }
+}
